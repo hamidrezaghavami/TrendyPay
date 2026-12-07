@@ -75,6 +75,10 @@ export default function () {
         checkoutPayload,
         { headers: checkoutHeaders }
       );
+
+      check(checkoutRes, {
+        'checkout status is 200': (r) => r.status === 200,
+      });
     }
   }
 
