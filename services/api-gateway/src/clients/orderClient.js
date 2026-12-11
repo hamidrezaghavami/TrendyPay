@@ -14,3 +14,14 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
   defaults: true,
   oneofs: true,
 });
+
+const orderProto = grpc.loadPackageDefinition(packageDefinition).order;
+
+const ORDER_SERVICE_URL = process.env.ORDER_SERVICE_URL || 'localhost:50052';
+
+const orderClient = new orderProto.OrderService(
+  ORDER_SERVICE_URL,
+  grpc.credentials.createInsecure()
+);
+
+export default orderClient;
